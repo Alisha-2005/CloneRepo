@@ -209,7 +209,7 @@ async function runAgentLoop(userMessage, conversationHistory) {
         model: MODEL,
         messages: conversationHistory,
         temperature: 0.3,
-        max_tokens: 4000,
+        max_tokens: 2048,
         response_format: { type: "json_object" },
       });
     } catch (err) {
