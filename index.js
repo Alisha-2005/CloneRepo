@@ -236,7 +236,7 @@ async function runAgentLoop(userMessage, conversationHistory) {
         content: rawContent || "",
       });
       conversationHistory.push({
-        role: "developer",
+        role: "user",
         content: JSON.stringify({
           step: "OBSERVE",
           content: "Your response was not valid JSON. Please respond with a single valid JSON object matching the required format.",
@@ -277,7 +277,7 @@ async function runAgentLoop(userMessage, conversationHistory) {
         const errorMsg = `Tool "${toolName}" is not available. Available tools: ${Object.keys(TOOL_MAP).join(", ")}`;
         printObserve(errorMsg);
         conversationHistory.push({
-          role: "developer",
+          role: "user",
           content: JSON.stringify({ step: "OBSERVE", content: errorMsg }),
         });
         continue;
@@ -305,7 +305,7 @@ async function runAgentLoop(userMessage, conversationHistory) {
 
       // Feed the observation back to the agent
       conversationHistory.push({
-        role: "developer",
+        role: "user",
         content: JSON.stringify({ step: "OBSERVE", content: resultStr }),
       });
     }
